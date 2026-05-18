@@ -53,7 +53,7 @@ src/main/resources/data/
 ├── adventureitemnames/
 │   ├── loot_modifiers/                    (NeoForge GLM bindings)
 │   ├── naming/
-│   │   ├── pools/      ← 33 pool files, ~1,160 entries total
+│   │   ├── pools/      ← 38 pool files, ~1,287 entries total
 │   │   ├── chains/     ← 4 chain files
 │   │   └── selectors/  ← 10 selector files
 │   └── tags/
@@ -117,7 +117,7 @@ A chain is an ordered list of segments. Each segment has:
 
 ---
 
-## Pools (33)
+## Pools (38)
 
 Pools are flat lists of entries. An entry is either:
 
@@ -185,6 +185,24 @@ These reference Minecraft lore, mobs, biomes, and community.
 | [`mc_structures.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/pools/mc_structures.json) | 24 | Village, Pillager Outpost, Igloo, Stronghold |
 | [`mc_technoblade.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/pools/mc_technoblade.json) | 21 | TechnoBlade, TechnoGod, Pig King, Blood God |
 | [`mc_villager_professions.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/pools/mc_villager_professions.json) | 14 | Librarian, Cleric, Farmer, Fisherman |
+
+### Avatar: The Last Airbender pools (v0.3.1+)
+
+A themed category that adds characters, places, animals, bending forms,
+and titles from Avatar: The Last Airbender and The Legend of Korra.
+Aggregate weight in [`title_combinations`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/title_combinations.json)
+is `0.115` — meaningful but not dominant.
+
+| Pool | Entries | Sample |
+|---|---|---|
+| [`atla_characters.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/atla_characters.json) | 34 | Aang, Katara, Zuko, Korra, Toph |
+| [`atla_places.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/atla_places.json) | 26 | Ba Sing Se, Omashu, the Northern Air Temple |
+| [`atla_animals.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/atla_animals.json) | 24 | Appa, Momo, the Lion Turtle, the Sky Bison |
+| [`atla_elements.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/atla_elements.json) | 21 | Airbending, Sozin's Comet, the Avatar State |
+| [`atla_titles.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/atla_titles.json) | 22 | the Avatar, Fire Lord, the Last Airbender |
+
+Example outputs: *"Sword of Aang"*, *"Bow of the Avatar"*, *"Pickaxe of
+the Lion Turtle"*, *"Axe of Sozin's Comet"*.
 
 ---
 
