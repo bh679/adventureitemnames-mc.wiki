@@ -4,6 +4,7 @@
 
 | Version | Released | Download | Release notes |
 |---|---|---|---|
+| v0.2.0 | 2026-05-18 | [`adventureitemnames-fabric-0.2.0.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.2.0/adventureitemnames-fabric-0.2.0.jar) (190 KB) | [Notes](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.2.0) |
 | v0.1.3 | 2026-05-18 | [`adventureitemnames-0.1.3.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.1.3/adventureitemnames-0.1.3.jar) (188 KB) | [Notes](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.1.3) |
 | v0.1.2 | 2026-05-18 | [`adventureitemnames-0.1.2.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.1.2/adventureitemnames-0.1.2.jar) (188 KB) | [Notes](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.1.2) |
 | v0.1.1 | 2026-05-18 | [`adventureitemnames-0.1.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.1.1/adventureitemnames-0.1.1.jar) (188 KB) | [Notes](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.1.1) |
