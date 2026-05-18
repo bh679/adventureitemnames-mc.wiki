@@ -210,6 +210,57 @@ pool.
 
 ---
 
+## Mob naming (v0.3.0+)
+
+The same chain/pool machinery is reused to name mobs at spawn time.
+The entrypoint is `NameComposer.applyMobName(Mob, RandomSource)`, called
+from a mixin on `Mob.finalizeSpawn(...)` so it fires exactly once per
+fresh spawn (never on chunk reload). Mobs that already carry a custom
+name — for example from `/summon … {CustomName:'"Bessie"'}` or a player
+applying a name tag — are skipped.
+
+### Who gets named
+
+| Mob category | Probability | Name plate |
+|---|---|---|
+| `AbstractVillager` — Villager + Wandering Trader | **100%** | Hover-only (visible when you look at them, not floating) |
+| `Animal` / `WaterAnimal` / `AmbientCreature` / `AbstractGolem` / `Allay` — but **not** `Enemy` | **5%** | Always-visible (floating plate, since a named one is rare) |
+| Everything else (Monsters, Ender Dragon, Hoglin via Enemy gate, plain `Mob` subclasses) | 0% | — |
+
+The `!(mob instanceof Enemy)` gate is important: Hoglin extends
+`Animal` but implements `Enemy`, so it stays unnamed. Neutral mobs like
+Bee, Polar Bear, Wolf, Llama implement `NeutralMob` (not `Enemy`) and
+do get the 5% roll.
+
+### How the name is built
+
+A single chain drives it:
+
+[`mob_name.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/mob_name.json) — two segments:
+
+1. **Segment 1** picks a first name from
+   [`names.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/names.json) (100% — always fires).
+2. **Segment 2** appends a rare suffix title from a new pool:
+   [`mob_titles.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/mob_titles.json) (5% chance).
+
+Example outputs: *"Olivia"*, *"Charlie"*, *"Alice the Brave"*, *"Frank
+the Wandering"*.
+
+The `mob_titles` pool ships with 30 simple, mob-appropriate suffix
+titles (*the Brave, the Wise, the Lazy, the Old, the Curious, the
+Quick, the Slow, the Gentle, …*). Datapacks can append more or
+override the chain to change the style entirely.
+
+### What's preserved
+
+- Vanilla `CustomName` NBT — names persist across world reload, server
+  restarts, and chunk unload.
+- Trading with named villagers works unchanged.
+- Save format is untouched — existing worlds keep already-spawned mobs
+  nameless and only roll names for **future** spawns.
+
+---
+
 ## Worked example
 
 A loot table rolls an **enchanted Diamond Sword**.
