@@ -7,20 +7,24 @@ on [Data Organization](Data-Organization).
 
 ---
 
-## Random Chest
+## Random Chest items
 
-**Added:** v0.6.0
-**Item id:** `adventureitemnames:random_chest`
+**Added:** v0.6.0 (Random Chest); v0.7.0 (Random Named Chest, Random Enchanted Chest)
 **Creative tab:** Tools & Utilities
 **Requires:** OP-2 (server-op permission level 2)
 
-A testing item for browsing AIN naming output without authoring loot
-tables or hunting for naturally-spawned chests. Right-click any block
-face → a vanilla chest appears with all 27 slots filled, each holding a
-single-count stack of a different AIN-nameable item, each named through
-`NameComposer.applyName`.
+Three sibling testing items for browsing AIN naming output without
+authoring loot tables or hunting for naturally-spawned chests. Each
+right-click on a block face places a vanilla chest with 27 single-count
+stacks inside.
 
-### Behaviour
+| Item | Icon | What every slot holds |
+|---|---|---|
+| `adventureitemnames:random_chest` | chest minecart | A random AIN-nameable item — named only if the natural `NameComposer.applyName` probability gate fires (30% plain, 50% enchanted). Most of the chest ends up unnamed. |
+| `adventureitemnames:random_named_chest` | name tag | A random AIN-nameable item, **force-named** via `NameComposer.applyNameAlways` regardless of the probability gate. Full corpus coverage in one chest. |
+| `adventureitemnames:random_enchanted_chest` | enchanted book (with foil glow) | A random AIN-nameable item, **enchanted** via vanilla `EnchantmentHelper.enchantItem` (level 30, `EnchantmentTags.IN_ENCHANTING_TABLE` set) and then force-named. Surfaces the `ENCHANTED` chain tier of the corpus. Items outside the enchanting-table tag (shields, some niche tools) come through unenchanted. |
+
+### Shared behaviour
 
 - The placement target is the neighbour of the clicked face (replaces tall
   grass, snow layers, or any other `canBeReplaced()` block). If the
@@ -36,19 +40,27 @@ single-count stack of a different AIN-nameable item, each named through
 - Non-OP players (permission level < 2) see a red action-bar
   `Random Chest is OP-only` denial; no chest is placed.
 
-### How to get one
+### How to get them
 
 ```
 /give @s adventureitemnames:random_chest
+/give @s adventureitemnames:random_named_chest
+/give @s adventureitemnames:random_enchanted_chest
 ```
 
-It also appears in the creative inventory under **Tools & Utilities**.
+All three also appear in the creative inventory under **Tools & Utilities**.
 
-### What it's for
+### What they're for
 
-- Eyeballing naming output across the full pool of selector-matched items
-  in a single click.
-- Iterating on new selectors / pools / chains and seeing the effect
-  immediately on the next placement (no relog, just `/reload`).
-- Triaging "is this nameable?" — items that show up named in a chest
-  match an AIN selector; items that don't, don't.
+- **`random_chest`** — see what loot drops would look like in the wild,
+  including the natural unnamed / named mix.
+- **`random_named_chest`** — eyeball naming output across the full pool of
+  selector-matched items in one click, with no probability gating.
+- **`random_enchanted_chest`** — visualise the `ENCHANTED` chain tier
+  across the corpus, with vanilla enchantments stacked on top so each
+  tooltip line tells you the item kind, the enchant level, *and* the
+  rolled name.
+
+All three share the "rebuild pool per placement" property, so iterating
+on selectors / pools / chains shows immediately on the next chest you
+place — no relog, just `/reload`.
