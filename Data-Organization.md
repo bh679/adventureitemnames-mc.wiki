@@ -55,9 +55,10 @@ src/main/resources/data/
 │   ├── naming/
 │   │   ├── pools/      ← 38 pool files, ~1,287 entries total
 │   │   ├── chains/     ← 4 chain files
-│   │   └── selectors/  ← 10 selector files
+│   │   └── selectors/  ← 11 selector files
 │   └── tags/
-│       └── items/
+│       └── item/
+│           ├── bows.json                    (custom item tag, bow + crossbow)
 │           └── shields.json                 (custom item tag)
 └── neoforge/
     └── loot_modifiers/                      (global registration)
@@ -67,7 +68,7 @@ src/main/resources/data/
 
 ---
 
-## Selectors (10)
+## Selectors (11)
 
 Each selector binds an item tag to two chains: one for plain items and
 one for enchanted items. The first registered selector whose
@@ -87,15 +88,24 @@ which item tag they bind to.
 | [`pickaxe.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/pickaxe.json) | `minecraft:pickaxes` | `weapon_name_short` | `weapon_name_full` |
 | [`shovel.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/shovel.json) | `minecraft:shovels` | `weapon_name_short` | `weapon_name_full` |
 | [`hoe.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/hoe.json) | `minecraft:hoes` | `weapon_name_short` | `weapon_name_full` |
+| [`bow.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/bow.json) | `adventureitemnames:bows` | `weapon_name_short` | `weapon_name_full` |
 | [`helmet.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/helmet.json) | `minecraft:head_armor` | `weapon_name_short` | `weapon_name_full` |
 | [`chestplate.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/chestplate.json) | `minecraft:chest_armor` | `weapon_name_short` | `weapon_name_full` |
 | [`leggings.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/leggings.json) | `minecraft:leg_armor` | `weapon_name_short` | `weapon_name_full` |
 | [`boots.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/boots.json) | `minecraft:foot_armor` | `weapon_name_short` | `weapon_name_full` |
 | [`shield.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/selectors/shield.json) | `adventureitemnames:shields` | `weapon_name_short` | `weapon_name_full` |
 
-Note: `adventureitemnames:shields` is a custom item tag declared in
-[`tags/items/shields.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/tags/items/shields.json)
-because vanilla Minecraft does not ship a `minecraft:shields` tag.
+Notes:
+- `adventureitemnames:shields` is a custom item tag declared in
+  [`tags/item/shields.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/tags/item/shields.json)
+  because vanilla Minecraft does not ship a `minecraft:shields` tag.
+- `adventureitemnames:bows` is a custom item tag declared in
+  [`tags/item/bows.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/tags/item/bows.json),
+  covering both `minecraft:bow` and `minecraft:crossbow` so projectile
+  weapons share one selector + chain pair (added v0.9.0).
+- The tag folder is `tags/item/` (singular) per the MC 1.21 datapack
+  format. Files placed under the pre-1.21 plural path `tags/items/`
+  are silently ignored.
 
 ---
 
