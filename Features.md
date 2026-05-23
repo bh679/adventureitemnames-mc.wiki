@@ -7,6 +7,31 @@ on [Data Organization](Data-Organization).
 
 ---
 
+## In-game config UI
+
+**Added:** v0.18.2 (Mods-menu entry)
+
+A built-in editor for naming pools, chains, selectors, spawn chances, and
+datapack contributions. Three entry points (all open the same hub):
+
+| Entry point | Loader | Where |
+|---|---|---|
+| **Mods → Adventure Item Names → Config** | Fabric (requires [Mod Menu](https://modrinth.com/mod/modmenu)) / Forge / NeoForge | Title screen or pause menu — works without a world loaded |
+| `/adventureitemnames config` | All three | In-world chat command |
+| Configurable keybind | All three | Unbound by default — set in Controls → Key Binds → Adventure Item Names |
+
+At the title screen (mods-list entry), the editor shows the mod's shipped
+packs (`mc_names`, `wholesome`, `discord`, `atla`, `adventuretime`) and
+chains so you can browse and edit before loading a world. Once a world is
+loaded, the full datapack set (shipped + user) takes over and any saved
+edits land in the world's user-config file.
+
+> Fabric: the **Config** button only appears when [Mod Menu](https://modrinth.com/mod/modmenu)
+> is installed alongside Adventure Item Names. Mod Menu is **not bundled** —
+> the mod still works without it via the command/keybind entry points.
+
+---
+
 ## Random Chest items
 
 **Added:** v0.6.0 (Random Chest); v0.7.0 (Random Named Chest, Random Enchanted Chest)
