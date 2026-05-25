@@ -89,3 +89,42 @@ All three also appear in the creative inventory under **Tools & Utilities**.
 All three share the "rebuild pool per placement" property, so iterating
 on selectors / pools / chains shows immediately on the next chest you
 place — no relog, just `/reload`.
+
+---
+
+## Vanilla item / block names in rolled names
+
+**Added:** v0.25.0
+
+The `mc_names` built-in pack now contributes two synthetic pools to the
+mob-naming and title-combination chains. Both enumerate the loaded
+vanilla content at runtime instead of shipping a fixed JSON list:
+
+| Pool | What it covers |
+|---|---|
+| `adventureitemnames:mc_blocks` | Every `minecraft:` block name — Cobblestone, Crafting Table, Diamond Block, … (~1,059 entries on a vanilla MC 1.21.1 world, minus `minecraft:air`) |
+| `adventureitemnames:mc_items` | Every `minecraft:` item name — Diamond Sword, Music Disc, Golden Apple, … (~1,332 entries) |
+
+The pools are filtered to the `minecraft:` namespace so blocks and
+items added by other mods stay out of the mc_names pack's flavour.
+
+The mc_names pack overlay (i.e. when the Minecraft Pack is enabled —
+on by default) adds weighted refs to these pools in three chains, so
+the new content surfaces both in **mob names** and in **rolled weapon
+/ armor names**:
+
+| Chain | Segment(s) touched | Example output |
+|---|---|---|
+| [`mob_name`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/resourcepacks/mc_names/data/adventureitemnames/naming/chains/mob_name.json) | Title (segment 1) and Last Name (segment 3) | *"Cobblestone the Wise"*, *"Alice the Diamond Sword"* |
+| [`the_something`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/resourcepacks/mc_names/data/adventureitemnames/naming/chains/the_something.json) | "THE something" segment | *"the Diamond Pickaxe"* surfacing inside a weapon title |
+| [`title_combinations`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/resourcepacks/mc_names/data/adventureitemnames/naming/chains/title_combinations.json) | "of …" theme segment | *"King of Cobblestone"*, *"Whispering of the Music Disc"* |
+
+Weights are tuned low (~10–20 vs. ~30+ on the existing themed pools) so
+the existing curated content (mc_enchantments, mc_lore, mc_skins, …)
+still dominates — the vanilla-name refs add occasional flavour rather
+than swamping the rolls.
+
+> The synthetic pools have always been registered, but a bug prior to
+> v0.25.0 prevented refs to them from persisting through the in-game
+> editor's Save-to-pack flow. v0.25.0 fixes the save path and ships
+> the first uses of these pools in the mc_names chains.

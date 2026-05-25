@@ -196,6 +196,26 @@ These reference Minecraft lore, mobs, biomes, and community.
 | [`mc_technoblade.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/pools/mc_technoblade.json) | 21 | TechnoBlade, TechnoGod, Pig King, Blood God |
 | [`mc_villager_professions.json`](https://github.com/bh679/adventureitemnames-mc/blob/main/src/main/resources/data/adventureitemnames/naming/pools/mc_villager_professions.json) | 14 | Librarian, Cleric, Farmer, Fisherman |
 
+#### Synthetic Minecraft-themed pools (v0.25.0+)
+
+Two pools in this category have no JSON file — they're enumerated at
+runtime from Minecraft's registries by
+[`VanillaRegistryPoolSource`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/java/games/brennan/adventureitemnames/internal/VanillaRegistryPoolSource.java).
+Filtered to the `minecraft:` namespace so modded content stays out of
+the mc_names pack's flavour. The entry counts shift with each MC
+version (vanilla 1.21.1 numbers below).
+
+| Pool | Entries | Source | Sample |
+|---|---|---|---|
+| `adventureitemnames:mc_blocks` | ~1,059 | `BuiltInRegistries.BLOCK` (minus `minecraft:air`) | Cobblestone, Crafting Table, Diamond Block, Oak Planks |
+| `adventureitemnames:mc_items` | ~1,332 | `BuiltInRegistries.ITEM` (minus `minecraft:air`) | Diamond Sword, Music Disc, Golden Apple, Spyglass |
+
+Used in the mc_names overlay of [`mob_name`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/resourcepacks/mc_names/data/adventureitemnames/naming/chains/mob_name.json),
+[`the_something`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/resourcepacks/mc_names/data/adventureitemnames/naming/chains/the_something.json),
+and [`title_combinations`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/resourcepacks/mc_names/data/adventureitemnames/naming/chains/title_combinations.json)
+to occasionally surface vanilla item / block names in rolled mob and
+weapon names. See [Features → Vanilla item / block names](Features#vanilla-item--block-names-in-rolled-names).
+
 ### Avatar: The Last Airbender pools (v0.3.1+)
 
 A themed category that adds characters, places, animals, bending forms,
