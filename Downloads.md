@@ -2,17 +2,17 @@
 
 Adventure Item Names is a Minecraft 1.21.1 mod for Fabric, Forge, and NeoForge — drop the matching jar into your `mods/` folder and launch.
 
-## Latest release: v0.27.2
+## Latest release: v0.27.6
 
 **Released:** 2026-05-26
 
 Choose your loader:
 
-- **Fabric** — [`adventureitemnames-fabric-0.27.2.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.27.2/adventureitemnames-fabric-0.27.2.jar) (570 KB)
-- **Forge** — [`adventureitemnames-forge-0.27.2.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.27.2/adventureitemnames-forge-0.27.2.jar) (573 KB)
-- **NeoForge** — [`adventureitemnames-neoforge-0.27.2.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.27.2/adventureitemnames-neoforge-0.27.2.jar) (573 KB)
+- **Fabric** — [`adventureitemnames-fabric-0.27.6.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.27.6/adventureitemnames-fabric-0.27.6.jar) (571 KB)
+- **Forge** — [`adventureitemnames-forge-0.27.6.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.27.6/adventureitemnames-forge-0.27.6.jar) (575 KB)
+- **NeoForge** — [`adventureitemnames-neoforge-0.27.6.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.27.6/adventureitemnames-neoforge-0.27.6.jar) (575 KB)
 
-[Release notes on GitHub →](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.27.2)
+[Release notes on GitHub →](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.27.6)
 
 ---
 
