@@ -128,3 +128,69 @@ than swamping the rolls.
 > v0.25.0 prevented refs to them from persisting through the in-game
 > editor's Save-to-pack flow. v0.25.0 fixes the save path and ships
 > the first uses of these pools in the mc_names chains.
+
+---
+
+## Composable determiner pools
+
+**Added:** v0.36.0
+
+The shipped `determiners_a` pool was a flat list that baked grammar into
+every entry — adding "supreme" meant hand-writing "the supreme", "a
+supreme", and so on, and most epithet variants were missing. v0.36.0
+replaces it with a composable structure so any new epithet generates
+multiple grammatical outputs automatically, and grammar-breaking
+combinations like "a elder" or "ye olde supreme" can never be rolled.
+
+### New pools
+
+| Pool | What it covers |
+|---|---|
+| [`determiner_singular`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/determiner_singular.json) | 9 standalone determiners — `a`, `one`, `this`, `that`, `the`, `THE`, `The`, `some`, `another` |
+| [`determiner_definite`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/determiner_definite.json) | The `the` / `THE` / `The` subset only — feeds the epithet sub-chain so composed names stay grammatical |
+| [`epithet`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/epithet.json) | 76 bare qualifiers across age (elder, ancient, primordial), power (supreme, mighty, dread), sacred/cursed (holy, forbidden, hallowed), light/dark (radiant, shadowed), lost-found (forgotten, rediscovered), legend (chosen, fabled, so-called), and quirky (mere, lone, alleged) themes |
+| [`determiner_phrase`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/determiner_phrase.json) | 21 pre-baked compounds that don't decompose — `the one true`, `a mere`, `yet another`, `what appears to be`, … |
+| [`determiner_archaic`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/pools/determiner_archaic.json) | 8 archaic forms — `ye`, `ye olde`, `olde`, `yon`, `yonder`, `thy`, `thine`, `mine` |
+
+### New chains
+
+| Chain | Role |
+|---|---|
+| [`the_epithet`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/the_epithet.json) | Composes `determiner_definite` + `epithet`. Produces *"the elder"*, *"THE supreme"*, *"The hidden"*, … |
+| [`determiners`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/determiners.json) | The umbrella — a single segment that weight-picks across the four branches: `determiner_singular` (5), `the_epithet` (3), `determiner_phrase` (3), `determiner_archaic` (1) |
+
+### Where you'll see them
+
+The four base chains that previously referenced `determiners_a` now
+reference `adventureitemnames:determiners`:
+
+| Chain | Effect on output |
+|---|---|
+| [`similie_like_a`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/similie_like_a.json) | "Cleaves like a hammer" → also rolls "Cleaves like the elder hammer", "Cleaves like ye olde hammer", "Cleaves like a mere hammer" |
+| [`the_something`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/the_something.json) | "the Diamond Pickaxe" → also rolls "THE supreme Diamond Pickaxe", "yon Diamond Pickaxe" |
+| [`the_place`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/the_place.json) | "the Mountain" → also rolls "the forgotten Mountain", "thy Mountain" |
+| [`has_a_x_x`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/has_a_x_x.json) | "Has a glowing edge" → also rolls "Has the cursed glowing edge", "Has yet another glowing edge" |
+
+### Grammar by construction
+
+The chain design eliminates broken combinations at composition time —
+there's no engine-level a/an grammar correction needed:
+
+- `a` + vowel-start epithet ("a elder", "a ancient", "a only") — only
+  `the`/`THE`/`The` reach the epithet sub-chain
+- non-`the` determiners + ordinal ("one second", "some only") — those
+  determiners only fire on the standalone branch
+- archaic + epithet ("ye olde elder") — archaic gets its own branch
+
+### Resourcepack notes
+
+`similie_like_a` and `the_place` split their hard-coded `" like a "`
+and `"the "` connections into dedicated segments. The
+`adventuretime`, `mc_names`, and `rickandmorty` resourcepack overlays
+mirror the new segment shape (with empty refs), so existing pack
+contents continue to overlay onto the new base structure.
+
+The `adventureitemnames:determiners_a` pool is removed. Custom resource
+packs or external configs that still reference it should rename to
+`adventureitemnames:determiners` to pick up the new variety; the
+umbrella chain produces a superset of the old pool's conceptual output.
