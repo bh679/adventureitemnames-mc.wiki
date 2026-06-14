@@ -194,3 +194,51 @@ The `adventureitemnames:determiners_a` pool is removed. Custom resource
 packs or external configs that still reference it should rename to
 `adventureitemnames:determiners` to pick up the new variety; the
 umbrella chain produces a superset of the old pool's conceptual output.
+
+---
+
+## Villager trade naming
+
+**Added:** v0.40.0
+
+Items bought from villagers and wandering traders now get the same naming
+treatment as loot and player-crafted gear, in two independent layers:
+
+| Layer | What happens | Default chance |
+|---|---|---|
+| **Procedural name** | Selector-matched **gear** sold by a merchant gets a generated `CUSTOM_NAME`, shown in the trade menu *and* carried onto the bought item — the same engine as loot naming. | 75% (`trade_item`) |
+| **Provenance description** | Every traded item except emeralds and raw nature blocks gains a crafted-style lore line naming the seller — e.g. *"Hand-Crafted with Love by Grumblefoot"*. | 100% (`purchased_description`) |
+
+The provenance line uses the villager's own (procedurally generated) name via
+the new `adventureitemnames:context/villager_name` context ref, through the
+[`purchased_item_description`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/naming/chains/purchased_item_description.json)
+chain — a duplicate of the crafted-item chain. The villager name shows in the
+chain editor's ref-picker, so the line is editable in-game like any other chain.
+
+Both `Villager` and `WanderingTrader` are covered by one shared hook; a
+merchant's offers are named once, when it rolls them.
+
+### Tuning
+
+Three new sliders on the **Spawn Chances** screen (also `chances/*.json`
+datapack keys):
+
+| Key | Controls | Default |
+|---|---|---|
+| `trade_item` | Chance a gear trade gets a procedural name | 0.75 |
+| `purchased_description` | Chance a trade gets the provenance lore line | 1.0 |
+| `trade_stock_limit` | Chance a **named** trade is capped to a single use ("1 in stock") | 0.0 |
+
+The provenance line is suppressed for items in the
+[`trade_description_excluded`](https://github.com/bh679/adventureitemnames-mc/blob/main/common/src/main/resources/data/adventureitemnames/tags/item/trade_description_excluded.json)
+item tag — emeralds, gravel/clay, and the nature tags (saplings, logs, leaves,
+flowers, dirt, sand). Edit that tag to change the denylist.
+
+### Dungeon Train: one in stock
+
+`trade_stock_limit` defaults to **0** (unlimited stock — standalone behaviour).
+The built-in **Dungeon Train pack** ships a `chances` override of **1.0**, so
+when that pack is enabled every named trade is capped to a single use, making
+each procedurally-named piece of gear a one-off purchase. No mod dependency —
+the gate is entirely datapack-driven, and a host mod can flip it at runtime via
+`NamingConfig.overrideChance(ChanceKind.TRADE_STOCK_LIMIT, 1.0f)`.
