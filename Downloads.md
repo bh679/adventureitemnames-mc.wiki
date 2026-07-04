@@ -1,18 +1,19 @@
 # Downloads
 
-Adventure Item Names is a Minecraft 1.21.1 mod for Fabric, Forge, and NeoForge — drop the matching jar into your `mods/` folder and launch.
+Adventure Item Names is a Minecraft mod for Fabric, Forge, and NeoForge, available for Minecraft 1.21.1 and 1.20.1 — drop the matching jar into your `mods/` folder and launch.
 
-## Latest release: v0.45.0
+## Latest release: v0.47.0
 
-**Released:** 2026-06-19
+**Released:** 2026-07-04
 
-Choose your loader:
+Choose your Minecraft version and loader:
 
-- **Fabric** — [`adventureitemnames-fabric-0.45.0.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.45.0/adventureitemnames-fabric-0.45.0.jar) (640 KB)
-- **Forge** — [`adventureitemnames-forge-0.45.0.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.45.0/adventureitemnames-forge-0.45.0.jar) (644 KB)
-- **NeoForge** — [`adventureitemnames-neoforge-0.45.0.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.45.0/adventureitemnames-neoforge-0.45.0.jar) (644 KB)
+| Minecraft | Fabric | Forge | NeoForge |
+|---|---|---|---|
+| 1.21.1 | [`adventureitemnames-fabric-0.47.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.47.0/adventureitemnames-fabric-0.47.0%2B1.21.1.jar) (646 KB) | [`adventureitemnames-forge-0.47.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.47.0/adventureitemnames-forge-0.47.0%2B1.21.1.jar) (650 KB) | [`adventureitemnames-neoforge-0.47.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.47.0/adventureitemnames-neoforge-0.47.0%2B1.21.1.jar) (650 KB) |
+| 1.20.1 | [`adventureitemnames-fabric-0.47.0+1.20.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.47.0/adventureitemnames-fabric-0.47.0%2B1.20.1.jar) (649 KB) | [`adventureitemnames-forge-0.47.0+1.20.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.47.0/adventureitemnames-forge-0.47.0%2B1.20.1.jar) (654 KB) | — |
 
-[Release notes on GitHub →](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.45.0)
+[Release notes on GitHub →](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.47.0)
 
 ---
 
