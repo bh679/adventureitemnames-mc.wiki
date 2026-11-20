@@ -2,7 +2,7 @@
 
 Adventure Item Names is a Minecraft mod for Fabric, Forge, and NeoForge, available for Minecraft 1.21.1 and 1.20.1 — drop the matching jar into your `mods/` folder and launch.
 
-## Latest release: v0.64.0
+## Latest release: v0.65.0
 
 **Released:** 2026-11-20
 
@@ -10,10 +10,10 @@ Choose your Minecraft version and loader:
 
 | Minecraft | Fabric | Forge | NeoForge |
 |---|---|---|---|
-| 1.21.1 | [`adventureitemnames-fabric-0.64.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.64.0/adventureitemnames-fabric-0.64.0%2B1.21.1.jar) (658 KB) | [`adventureitemnames-forge-0.64.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.64.0/adventureitemnames-forge-0.64.0%2B1.21.1.jar) (662 KB) | [`adventureitemnames-neoforge-0.64.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.64.0/adventureitemnames-neoforge-0.64.0%2B1.21.1.jar) (661 KB) |
-| 1.20.1 | [`adventureitemnames-fabric-0.64.0+1.20.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.64.0/adventureitemnames-fabric-0.64.0%2B1.20.1.jar) (661 KB) | [`adventureitemnames-forge-0.64.0+1.20.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.64.0/adventureitemnames-forge-0.64.0%2B1.20.1.jar) (666 KB) | — |
+| 1.21.1 | [`adventureitemnames-fabric-0.65.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.65.0/adventureitemnames-fabric-0.65.0%2B1.21.1.jar) (658 KB) | [`adventureitemnames-forge-0.65.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.65.0/adventureitemnames-forge-0.65.0%2B1.21.1.jar) (662 KB) | [`adventureitemnames-neoforge-0.65.0+1.21.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.65.0/adventureitemnames-neoforge-0.65.0%2B1.21.1.jar) (662 KB) |
+| 1.20.1 | [`adventureitemnames-fabric-0.65.0+1.20.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.65.0/adventureitemnames-fabric-0.65.0%2B1.20.1.jar) (661 KB) | [`adventureitemnames-forge-0.65.0+1.20.1.jar`](https://github.com/bh679/adventureitemnames-mc/releases/download/v0.65.0/adventureitemnames-forge-0.65.0%2B1.20.1.jar) (666 KB) | — |
 
-[Release notes on GitHub →](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.64.0)
+[Release notes on GitHub →](https://github.com/bh679/adventureitemnames-mc/releases/tag/v0.65.0)
 
 ---
 
